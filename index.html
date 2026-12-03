@@ -1,0 +1,788 @@
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Underside Office — Intuitive Guidance &amp; Behavioral Analysis</title>
+  <style>
+    :root {
+      --bg-dark: #16110e;
+      --bg-card: #1f1814;
+      --bg-panel: #281f1a;
+      --text-main: #d6c7b4;
+      --text-muted: #9e8c7a;
+      --accent-amber: #cfa058;
+      --accent-rust: #b85240;
+      --border-subtle: rgba(207, 160, 88, 0.24);
+      --font-serif: Georgia, 'Times New Roman', serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'Courier New', Courier, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.68;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .lang-bar {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      gap: 6px;
+      background: rgba(22, 17, 14, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 6px 10px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover { color: var(--text-main); }
+    .lang-btn.active { background: var(--accent-amber); color: #16110e; }
+
+    .screen { display: none; opacity: 0; transition: opacity 0.45s ease; }
+    .screen.active { display: block; opacity: 1; }
+
+    /* ================= LANDING SCREEN (WARM BLURRED BACKDROP) ================= */
+    #landing-screen {
+      position: relative;
+      min-height: 100vh;
+      padding: 72px 20px 48px;
+      display: none;
+      overflow: hidden;
+    }
+
+    #landing-screen.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Blurred door image dissolved into warm brown background */
+    #landing-screen::before {
+      content: "";
+      position: fixed;
+      inset: -40px;
+      background:
+        radial-gradient(circle at 38% 50%, rgba(22, 17, 14, 0.42) 0%, rgba(22, 17, 14, 0.88) 72%, #16110e 100%),
+        url("door.jpg") center / cover no-repeat;
+      filter: blur(36px) saturate(0.85);
+      z-index: 0;
+      pointer-events: none;
+      transition: opacity 0.85s ease;
+    }
+
+    #landing-screen.fading-out::before {
+      opacity: 0;
+    }
+
+    .landing-container {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 44px;
+      align-items: center;
+      transition: opacity 0.85s ease;
+    }
+
+    #landing-screen.fading-out .landing-container {
+      opacity: 0;
+    }
+
+    .door-portal {
+      position: relative;
+      border-radius: 8px;
+      border: 1px solid rgba(207, 160, 88, 0.28);
+      box-shadow: 0 28px 75px rgba(10, 7, 5, 0.9);
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    .door-portal:hover {
+      border-color: rgba(207, 160, 88, 0.65);
+      box-shadow: 0 30px 80px rgba(207, 160, 88, 0.16);
+    }
+
+    .door-portal img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: filter 0.45s ease;
+    }
+
+    .door-portal:hover img {
+      filter: brightness(1.05);
+    }
+
+    .landing-copy { display: flex; flex-direction: column; gap: 20px; }
+
+    .error-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-rust);
+      border: 1px solid rgba(184, 82, 64, 0.45);
+      background: rgba(22, 17, 14, 0.45);
+      padding: 4px 12px;
+      border-radius: 4px;
+    }
+
+    .grunge-title {
+      font-family: var(--font-mono);
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #e2d4c1;
+      text-transform: uppercase;
+      text-shadow: 2px 2px 0px rgba(184, 82, 64, 0.35);
+    }
+
+    .landing-text { font-size: 1.08rem; color: var(--text-muted); line-height: 1.75; }
+    .landing-text strong { color: var(--accent-amber); font-weight: 600; }
+
+    /* ================= OFFICE SCREEN & WALL HOTSPOTS ================= */
+    #office-screen { max-width: 960px; margin: 0 auto; padding: 72px 20px 80px; }
+    .top-nav { margin-bottom: 20px; }
+
+    .back-btn {
+      background: rgba(31, 24, 20, 0.7);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover { color: var(--accent-amber); border-color: var(--accent-amber); }
+
+    .cabinet-stage {
+      position: relative;
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 24px 65px rgba(10, 7, 5, 0.85);
+      background: #120d0a;
+      margin-bottom: 44px;
+    }
+
+    .cabinet-stage img.cabinet-bg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .hotspot {
+      position: absolute;
+      cursor: pointer;
+      border-radius: 3px;
+      background: transparent;
+      border: 1px solid transparent;
+      transition: box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .hotspot:hover,
+    .hotspot:focus-visible {
+      background-color: rgba(207, 160, 88, 0.1);
+      border-color: rgba(207, 160, 88, 0.6);
+      box-shadow: 0 0 22px rgba(207, 160, 88, 0.32);
+      outline: none;
+    }
+
+    .hotspot-diploma-1 { top: 15.5%; left: 46.8%; width: 13.4%; height: 15.8%; }
+    .hotspot-diploma-2 { top: 14.3%; left: 62.3%; width: 10.1%; height: 20.8%; }
+    .hotspot-painting { top: 8.8%; left: 77.6%; width: 18.8%; height: 29.8%; }
+
+    .content-grid { display: flex; flex-direction: column; gap: 28px; margin-bottom: 56px; }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 32px 34px;
+      box-shadow: 0 12px 32px rgba(10, 7, 5, 0.45);
+    }
+
+    .info-card h2 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 400;
+      color: var(--accent-amber);
+      margin-bottom: 16px;
+      letter-spacing: 0.01em;
+    }
+
+    .info-card p { color: var(--text-main); font-size: 1.02rem; margin-bottom: 14px; }
+    .info-card p:last-child { margin-bottom: 0; }
+
+    .disclaimer-note {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(207, 160, 88, 0.14);
+      font-size: 0.92rem !important;
+      font-style: italic;
+      color: var(--text-muted) !important;
+    }
+
+    .handle-tag { font-family: var(--font-mono); font-size: 0.92em; color: var(--accent-amber); }
+
+    .contact-action { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+
+    .reveal-btn {
+      background: transparent;
+      border: 1px solid var(--accent-amber);
+      color: var(--accent-amber);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .reveal-btn:hover { background: var(--accent-amber); color: #16110e; }
+
+    .revealed-email {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      color: var(--text-main);
+      background: var(--bg-panel);
+      padding: 9px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      text-decoration: none;
+    }
+
+    .revealed-email.visible { display: inline-block; }
+    .revealed-email:hover { border-color: var(--accent-amber); color: var(--accent-amber); }
+
+    /* ================= TAROT / WISDOM CARDS ================= */
+    .cards-section { border-top: 1px solid var(--border-subtle); padding-top: 48px; text-align: center; }
+
+    .cards-section h2 {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 400;
+      color: var(--accent-amber);
+      margin-bottom: 8px;
+    }
+
+    .cards-subtitle { color: var(--text-muted); font-size: 1rem; margin-bottom: 24px; }
+
+    .shuffle-btn {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      margin-bottom: 32px;
+      transition: all 0.2s ease;
+    }
+
+    .shuffle-btn:hover { border-color: var(--accent-amber); color: var(--accent-amber); }
+
+    .cards-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 26px; }
+
+    .oracle-card { width: 210px; height: 315px; perspective: 1000px; cursor: pointer; }
+
+    .oracle-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .oracle-card.flipped .oracle-card-inner { transform: rotateY(180deg); }
+
+    .oracle-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 32px rgba(10, 7, 5, 0.7);
+    }
+
+    .oracle-back { background: #281f1a; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .oracle-card:not(.flipped):hover .oracle-back { border-color: var(--accent-amber); box-shadow: 0 18px 38px rgba(207, 160, 88, 0.2); }
+    .oracle-back img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .oracle-front {
+      background: linear-gradient(155deg, #271e19 0%, #191310 100%);
+      border: 1px solid rgba(207, 160, 88, 0.45);
+      transform: rotateY(180deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 18px;
+      text-align: center;
+    }
+
+    .oracle-front::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(207, 160, 88, 0.22);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .oracle-quote { font-family: var(--font-serif); font-size: 0.98rem; line-height: 1.55; color: var(--text-main); }
+
+    /* ================= MODAL LIGHTBOX ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 10, 8, 0.9);
+      backdrop-filter: blur(6px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      position: relative;
+      max-width: 820px;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-panel);
+      border: 1px solid var(--accent-amber);
+      color: var(--accent-amber);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover { background: var(--accent-amber); color: #16110e; }
+    .modal-box img { max-width: 100%; max-height: 76vh; border-radius: 6px; display: block; margin: 0 auto; }
+    .modal-caption { margin-top: 14px; font-size: 0.98rem; color: var(--text-muted); }
+    .modal-caption a { color: var(--accent-amber); text-decoration: none; border-bottom: 1px solid rgba(207, 160, 88, 0.45); }
+    .modal-caption a:hover { border-bottom-color: var(--accent-amber); }
+
+    @media (max-width: 780px) {
+      .landing-container { grid-template-columns: 1fr; gap: 28px; }
+      .door-portal { max-width: 380px; margin: 0 auto; }
+      .info-card { padding: 24px 20px; }
+      .oracle-card { width: 185px; height: 278px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lang-bar" role="navigation" aria-label="Language switcher">
+    <button class="lang-btn active" data-lang="en">EN</button>
+    <button class="lang-btn" data-lang="ru">RU</button>
+    <button class="lang-btn" data-lang="ua">UA</button>
+  </div>
+
+  <main id="landing-screen" class="screen active">
+    <div class="landing-container">
+      <div class="door-portal" id="enter-door" role="button" tabindex="0" aria-label="Enter The Underside Office">
+        <img src="door.jpg" alt="The Underside Office entrance door" />
+      </div>
+      <div class="landing-copy">
+        <span class="error-badge">ERROR 404 // WRONG TURN</span>
+        <h1 class="grunge-title" id="landing-title">YOU ARE DEFINITELY NOT SUPPOSED TO BE HERE.</h1>
+        <p class="landing-text" id="landing-desc">
+          Welcome to the threshold of <strong>THE UNDERSIDE OFFICE</strong>. If you were looking for a conventional session with a psychologist or, on the contrary, grand promises and success mantras — turn back while you still can. Nobody sells snake oil or hands out instant miracles here. But if you are still curious — click the door.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <section id="office-screen" class="screen">
+    <div class="top-nav">
+      <button class="back-btn" id="back-to-door">← Back to the door</button>
+    </div>
+
+    <div class="cabinet-stage">
+      <img class="cabinet-bg" src="cabinet.jpg" alt="The Underside Office interior" />
+      <div class="hotspot hotspot-diploma-1" data-modal="diploma1" role="button" tabindex="0" aria-label="Behavioral Observer Certificate"></div>
+      <div class="hotspot hotspot-diploma-2" data-modal="diploma2" role="button" tabindex="0" aria-label="Bioenergy Correction Diploma"></div>
+      <div class="hotspot hotspot-painting" data-modal="painting" role="button" tabindex="0" aria-label="Painting by Dayna Khort"></div>
+    </div>
+
+    <div class="content-grid">
+      <article class="info-card">
+        <h2 id="b1-title">About this space</h2>
+        <p id="b1-p1">This is a quiet space for intuitive reflection, symbolic reading, and honest conversation. Sometimes a fresh angle — whether through Tarot archetypes, behavioral observation, or attentive listening — helps untangle what felt stuck.</p>
+        <p id="b1-p2">There are no fixed scripts, no dependency, and no claims of predicting your fate. You remain the sole author of your choices; the cards and conversation are simply mirrors.</p>
+        <p id="b1-p3">Upon request, I can also record a personal video breakdown — with reflections on your situation, practical recommendations, or gentle homework to explore at your own pace. It is uploaded privately to my YouTube channel (<span class="handle-tag">@AuracoolStudio</span>) and accessible strictly via your personal unlisted link.</p>
+        <p class="disclaimer-note" id="b1-note">Note: This project is exploratory and reflective in nature. It is not a substitute for medical, psychiatric, legal, or financial advice.</p>
+      </article>
+
+      <article class="info-card">
+        <h2 id="b2-title">Behind the desk</h2>
+        <p id="b2-p1">My name is Tatiana. If you looked closely at the frames on the wall, you have already seen my credentials: alongside being a Certified Practitioner in Biofield &amp; Energy Therapy (non-contact healing techniques and Complementary and Alternative Medicine / CAM), I combine my esoteric knowledge with a scientific approach to behavioral analysis.</p>
+      </article>
+
+      <article class="info-card">
+        <h2 id="b3-title">Secret correspondence</h2>
+        <p id="b3-p1">If something here resonates and you would like to write a note, reveal the address below.</p>
+        <div class="contact-action">
+          <button class="reveal-btn" id="reveal-email-btn">Reveal contact address</button>
+          <a class="revealed-email" id="email-output" href="#"></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="cards-section">
+      <h2 id="cards-title">A card for the road</h2>
+      <p class="cards-subtitle" id="cards-sub">Since you read all the way down — turn over a card for a quiet thought.</p>
+      <button class="shuffle-btn" id="shuffle-btn">↻ Shuffle deck</button>
+      <div class="cards-row" id="cards-row"></div>
+    </div>
+  </section>
+
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <img id="modal-img" src="" alt="" />
+      <p class="modal-caption" id="modal-caption"></p>
+    </div>
+  </div>
+<script>
+    const translations = {
+      en: {
+        landingTitle: "YOU ARE DEFINITELY NOT SUPPOSED TO BE HERE.",
+        landingDesc: "Welcome to the threshold of <strong>THE UNDERSIDE OFFICE</strong>. If you were looking for a conventional session with a psychologist or, on the contrary, grand promises and success mantras — turn back while you still can. Nobody sells snake oil or hands out instant miracles here. But if you are still curious — click the door.",
+        backBtn: "← Back to the door",
+        b1Title: "About this space",
+        b1P1: "This is a quiet space for intuitive reflection, symbolic reading, and honest conversation. Sometimes a fresh angle — whether through Tarot archetypes, behavioral observation, or attentive listening — helps untangle what felt stuck.",
+        b1P2: "There are no fixed scripts, no dependency, and no claims of predicting your fate. You remain the sole author of your choices; the cards and conversation are simply mirrors.",
+        b1P3: "Upon request, I can also record a personal video breakdown — with reflections on your situation, practical recommendations, or gentle homework to explore at your own pace. It is uploaded privately to my YouTube channel (<span class=\"handle-tag\">@AuracoolStudio</span>) and accessible strictly via your personal unlisted link.",
+        b1Note: "Note: This project is exploratory and reflective in nature. It is not a substitute for medical, psychiatric, legal, or financial advice.",
+        b2Title: "Behind the desk",
+        b2P1: "My name is Tatiana. If you looked closely at the frames on the wall, you have already seen my credentials: alongside being a Certified Practitioner in Biofield & Energy Therapy (non-contact healing techniques and Complementary and Alternative Medicine / CAM), I combine my esoteric knowledge with a scientific approach to behavioral analysis.",
+        b3Title: "Secret correspondence",
+        b3P1: "If something here resonates and you would like to write a note, reveal the address below.",
+        revealBtn: "Reveal contact address",
+        cardsTitle: "A card for the road",
+        cardsSub: "Since you read all the way down — turn over a card for a quiet thought.",
+        shuffleBtn: "↻ Shuffle deck",
+        paintingCaption: "Artwork by <a href=\"https://www.facebook.com/dayna.khort\" target=\"_blank\" rel=\"noopener noreferrer\">Dayna Khort</a>"
+      },
+      ru: {
+        landingTitle: "ВАМ ТОЧНО НЕ СЮДА.",
+        landingDesc: "Вы стоите на пороге <strong>ПОДПОЛЬНОГО КАБИНЕТА</strong>. Если вы искали классический приём у психолога или, наоборот, громкие обещания и мантры успеха — развернитесь, пока не поздно. Здесь не заряжают воду через экраны и не обещают мгновенных чудес. Но если вам всё равно интересно — нажмите на дверь.",
+        backBtn: "← Вернуться к двери",
+        b1Title: "О пространстве",
+        b1P1: "Это тихое пространство для интуитивного размышления, работы с символами и честного разговора. Иногда непривычный ракурс — через архетипы Таро, поведенческий анализ или внимательный диалог — помогает распутать то, что казалось тупиком.",
+        b1P2: "Здесь нет готовых сценариев, зависимости от чужого мнения и претензий на предсказание судьбы. Вы остаётесь единственным автором своих решений; карты и беседа — лишь зеркала.",
+        b1P3: "По вашему желанию я могу записать персональный видеоразбор — с мыслями по вашей ситуации, рекомендациями или небольшим домашним заданием, к которому удобно возвращаться в своём темпе. Видео выкладывается на мой YouTube-канал (<span class=\"handle-tag\">@AuracoolStudio</span>) в закрытом доступе — посмотреть его можно будет только по вашей личной ссылке.",
+        b1Note: "Примечание: проект носит исследовательский и рефлексивный характер и не заменяет медицинскую, психотерапевтическую, юридическую или финансовую помощь.",
+        b2Title: "Кто за столом",
+        b2P1: "Меня зовут Татьяна. Если вы присмотрелись к рамкам на стене, то уже знаете мои регалии: помимо того, что я биоэнергоцелитель (то есть помогающий практик — бесконтактные методы работы с биополем и комплементарная медицина), я объединяю свои эзотерические знания с научным подходом к поведенческому анализу.",
+        b3Title: "Тайная переписка",
+        b3P1: "Если вам откликнулось это пространство и захочется написать — откройте адрес ниже.",
+        revealBtn: "Показать адрес для связи",
+        cardsTitle: "Карта на дорожку",
+        cardsSub: "Раз уж вы дочитали до самого низа — переверните карту.",
+        shuffleBtn: "↻ Перетасовать колоду",
+        paintingCaption: "Автор работы — <a href=\"https://www.facebook.com/dayna.khort\" target=\"_blank\" rel=\"noopener noreferrer\">Дайна Хорт</a>"
+      },
+      ua: {
+        landingTitle: "ВАМ ТОЧНО НЕ СЮДИ.",
+        landingDesc: "Ви стоїте на порозі <strong>ПІДПІЛЬНОГО КАБІНЕТУ</strong>. Якщо ви шукали класичний прийом у психолога або, навпаки, гучні обіцянки й мантри успіху — розверніться, поки не пізно. Тут не заряджають воду через екрани й не обіцяють миттєвих див. Але якщо вам усе одно цікаво — натисніть на двері.",
+        backBtn: "← Повернутися до дверей",
+        b1Title: "Про простір",
+        b1P1: "Це тихий простір для інтуїтивного осмислення, роботи із символами та чесної розмови. Іноді незвичний ракурс — через архетипи Таро, поведінковий аналіз чи уважний діалог — допомагає розплутати те, що здавалося глухим кутом.",
+        b1P2: "Тут немає готових сценаріїв, залежності від чужої думки та претензій на передбачення долі. Ви залишаєтеся єдиним автором своїх рішень; карти й бесіда — лише дзеркала.",
+        b1P3: "За вашим бажанням я можу записати персональний відеорозбір — із думками щодо вашої ситуації, рекомендаціями чи невеликим домашнім завданням, до якого зручно повертатися у власному темпі. Відео завантажується на мій YouTube-канал (<span class=\"handle-tag\">@AuracoolStudio</span>) із закритим доступом — переглянути його можна буде лише за вашим особистим посиланням.",
+        b1Note: "Примітка: проєкт має дослідницький і рефлексивний характер і не замінює медичну, психотерапевтичну, юридичну чи фінансову допомогу.",
+        b2Title: "Хто за столом",
+        b2P1: "Мене звати Тетяна. Якщо ви придивилися до рамок на стіні, то вже бачили мої регалії: окрім того, що я біоенергоцілителька (тобто допомагаючий практик — безконтактні методи роботи з біополем і комплементарна медицина), я поєдную свої езотеричні знання з науковим підходом до поведінкового аналізу.",
+        b3Title: "Таємне листування",
+        b3P1: "Якщо вам відгукнувся цей простір і захочеться написати — відкрийте адресу нижче.",
+        revealBtn: "Показати адресу для зв’язку",
+        cardsTitle: "Карта на доріжку",
+        cardsSub: "Якщо вже ви дочитали до самого низу — перегорніть карту.",
+        shuffleBtn: "↻ Перетасувати колоду",
+        paintingCaption: "Авторка роботи — <a href=\"https://www.facebook.com/dayna.khort\" target=\"_blank\" rel=\"noopener noreferrer\">Дайна Хорт</a>"
+      }
+    };
+
+    const deck = [
+      { en: "Detach yourself from the outcome.", ru: "Отпусти результат — останется путь.", ua: "Відпусти результат — залишиться шлях." },
+      { en: "Be delusionally self-forgiving.", ru: "Прощай себя с дерзкой, почти безрассудной щедростью.", ua: "Пробачай себе з зухвалою, майже безрозсудною щедрістю." },
+      { en: "You are the ocean temporarily expressing yourself as a wave.", ru: "Ты — океан, который временно принял форму волны.", ua: "Ти — океан, який тимчасово набув форми хвилі." },
+      { en: "Sensitivity towards others should not disconnect you from yourself.", ru: "Чувствительность к другим не должна отключать тебя от себя.", ua: "Чутливість до інших не повинна відключати тебе від себе." },
+      { en: "Understanding is not justifying. Reasons for poor behaviour do not erase responsibility.", ru: "Понимать — не значит оправдывать. Причины чужого недостойного поведения не отменяют ответственности за него.", ua: "Розуміти — не означає виправдовувати. Причини чужої негідної поведінки не скасовують відповідальності за неї." },
+      { en: "They say “Do not fear” appears in the Bible 365 times — once for every day of the year.", ru: "Говорят, фраза «Не бойся» встречается в Библии 365 раз — по одной на каждый день года.", ua: "Кажуть, фраза «Не бійся» трапляється в Біблії 365 разів — по одній на кожен день року." },
+      { en: "If they ran upon meeting your boundary, they would have run anyway.", ru: "Если человек сбежал, наткнувшись на твои границы, он бы всё равно сбежал.", ua: "Якщо людина втекла, наштовхнувшись на твої кордони, вона б усе одно втекла." },
+      { en: "“True” is different from the truth. “True” is merely an opinion.", ru: "«Правильно» и «правда» — не одно и то же. «Правильно» — это всего лишь мнение.", ua: "«Правильно» і «правда» — не одне й те саме. «Правильно» — це всього лише думка." },
+      { en: "Once you cross out everything you did without love, you might finally meet... yourself. (T. Muzhitskaya)", ru: "Однажды вычеркнув из жизни всё то, что делал не любя, ты, вероятно, сможешь встретить... себя. (стишок-пирожок Т. Мужицкой)", ua: "Одного разу викресливши з життя все те, що робив не люблячи, ти, ймовірно, зможеш зустріти... себе. (віршик-пиріжок Т. Мужицької)" },
+      { en: "Goal-setting: get it + enjoy it.", ru: "Целеполагание: сделать + получить удовольствие.", ua: "Цілепокладання: зробити + отримати задоволення." },
+      { en: "Emotion = reality minus expectation.", ru: "Эмоция = факт минус ожидание.", ua: "Емоція = факт мінус очікування." },
+      { en: "What you broadcast is what you receive.", ru: "Что излучаете, то и получаете.", ua: "Що випромінюєте, те й отримуєте." },
+      { en: "Enjoy. It’s a game.", ru: "Наслаждайся. Это игра.", ua: "Насолоджуйся. Це гра." },
+      { en: "Take a piece of paper. Write “hyper-responsibility” on it. Crumple it up. And toss it out the window!", ru: "Возьми лист бумаги. Напиши на нём «гиперответственность». Скомкай. И выброси в окошко!", ua: "Візьми аркуш паперу. Напиши на ньому «гіпервідповідальність». Зімни. І викинь у віконце!" },
+      { en: "You don’t need to endlessly fix yourself. You need to study yourself.", ru: "Не нужно бесконечно себя исправлять. Нужно себя изучать.", ua: "Не потрібно нескінченно себе виправляти. Потрібно себе вивчати." },
+      { en: "Judgement is the number one recipe for failure.", ru: "Осуждение — главная причина всех провалов.", ua: "Осуд — головна причина всіх провалів." },
+      { en: "In calm people, when stress hits, they simply zoom out — perspective cools any storm.", ru: "Спокойные люди спокойны потому, что умеют смотреть на стресс со стороны — угол зрения гасит любую бурю.", ua: "Спокійні люди спокійні тому, що вміють дивитися на стрес збоку — кут зору гасить будь-яку бурю." },
+      { en: "Everything you see is a reflection of you.", ru: "Всё, что ты видишь, — отражение тебя.", ua: "Усе, що ти бачиш, — відображення тебе." },
+      { en: "Insert a pause between the trigger and the reaction.", ru: "Вставь паузу между триггером и реакцией.", ua: "Встав паузу між триггером і реакцією." },
+      { en: "When the body feels safe, the mind feels safe. Trick your body into sending safety signals.", ru: "Когда тело чувствует безопасность, ум тоже успокаивается. Обмани тело — пусть подаст сигнал безопасности.", ua: "Коли тіло відчуває безпеку, розум теж заспокоюється. Обмани тіло — нехай подасть сигнал безпеки." },
+      { en: "Nervousness and excitement share the same physiology — you can train yourself to switch one into the other.", ru: "Волнение и азарт устроены в теле одинаково — их можно научиться переключать.", ua: "Хвилювання і азарт влаштовані в тілі однаково — їх можна навчитися перемикати." },
+      { en: "Open up about your mess — nobody is attracted to perfect people.", ru: "Не прячь свои промахи — идеальные люди никому не интересны.", ua: "Не ховай свої промахи — ідеальні люди нікого не цікаві." },
+      { en: "A comfort zone is simply a perimeter built around things you haven’t finished processing yet.", ru: "Зона комфорта — это всего лишь зона, огороженная забором от непрожитого.", ua: "Зона комфорту — це всього лише зона, огороджена парканом від непрожитого." }
+    ];
+
+    let currentLang = "en";
+    let currentThreeIndices = [];
+    let isEntering = false;
+
+    const landingScreen = document.getElementById("landing-screen");
+    const officeScreen = document.getElementById("office-screen");
+    const enterDoor = document.getElementById("enter-door");
+    const backToDoor = document.getElementById("back-to-door");
+
+    function showOffice() {
+      if (isEntering) return;
+      isEntering = true;
+      landingScreen.classList.add("fading-out");
+
+      setTimeout(() => {
+        landingScreen.classList.remove("active", "fading-out");
+        officeScreen.style.opacity = "0";
+        officeScreen.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "instant" });
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            officeScreen.style.transition = "opacity 0.85s ease";
+            officeScreen.style.opacity = "1";
+          });
+        });
+
+        setTimeout(() => {
+          isEntering = false;
+        }, 850);
+      }, 820);
+    }
+
+    function showLanding() {
+      officeScreen.style.opacity = "0";
+      setTimeout(() => {
+        officeScreen.classList.remove("active");
+        officeScreen.style.opacity = "";
+        landingScreen.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }, 450);
+    }
+
+    enterDoor.addEventListener("click", showOffice);
+    enterDoor.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showOffice(); }
+    });
+    backToDoor.addEventListener("click", showLanding);
+
+    const langButtons = document.querySelectorAll(".lang-btn");
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const t = translations[lang];
+
+      document.getElementById("landing-title").textContent = t.landingTitle;
+      document.getElementById("landing-desc").innerHTML = t.landingDesc;
+      document.getElementById("back-to-door").textContent = t.backBtn;
+
+      document.getElementById("b1-title").textContent = t.b1Title;
+      document.getElementById("b1-p1").textContent = t.b1P1;
+      document.getElementById("b1-p2").textContent = t.b1P2;
+      document.getElementById("b1-p3").innerHTML = t.b1P3;
+      document.getElementById("b1-note").textContent = t.b1Note;
+
+      document.getElementById("b2-title").textContent = t.b2Title;
+      document.getElementById("b2-p1").textContent = t.b2P1;
+
+      document.getElementById("b3-title").textContent = t.b3Title;
+      document.getElementById("b3-p1").textContent = t.b3P1;
+      document.getElementById("reveal-email-btn").textContent = t.revealBtn;
+
+      document.getElementById("cards-title").textContent = t.cardsTitle;
+      document.getElementById("cards-sub").textContent = t.cardsSub;
+      document.getElementById("shuffle-btn").textContent = t.shuffleBtn;
+
+      document.querySelectorAll(".oracle-quote").forEach((el, idx) => {
+        const deckIdx = currentThreeIndices[idx];
+        if (deckIdx !== undefined) el.textContent = deck[deckIdx][currentLang];
+      });
+
+      if (modalOverlay.classList.contains("open") && currentModalType === "painting") {
+        modalCaption.innerHTML = t.paintingCaption;
+      }
+    }
+
+    langButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        langButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        applyLanguage(btn.dataset.lang);
+      });
+    });
+
+    const modalOverlay = document.getElementById("modal-overlay");
+    const modalImg = document.getElementById("modal-img");
+    const modalCaption = document.getElementById("modal-caption");
+    const modalClose = document.getElementById("modal-close");
+    let currentModalType = "";
+
+    function openModal(type) {
+      currentModalType = type;
+      modalCaption.innerHTML = "";
+      modalCaption.style.display = "none";
+
+      if (type === "diploma1") {
+        modalImg.src = "diploma-1.jpg";
+        modalImg.alt = "Behavioral Observer NCI-1 Certificate";
+      } else if (type === "diploma2") {
+        modalImg.src = "diploma-2.jpg";
+        modalImg.alt = "Bioenergy Correction Diploma";
+      } else if (type === "painting") {
+        modalImg.src = "painting.jpg";
+        modalImg.alt = "Artwork by Dayna Khort";
+        modalCaption.innerHTML = translations[currentLang].paintingCaption;
+        modalCaption.style.display = "block";
+      }
+
+      modalOverlay.classList.add("open");
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove("open");
+      modalImg.src = "";
+      currentModalType = "";
+    }
+
+    document.querySelectorAll("[data-modal]").forEach((trigger) => {
+      trigger.addEventListener("click", () => openModal(trigger.dataset.modal));
+      trigger.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(trigger.dataset.modal); }
+      });
+    });
+
+    modalClose.addEventListener("click", closeModal);
+    modalOverlay.addEventListener("click", (e) => { if (e.target === modalOverlay) closeModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modalOverlay.classList.contains("open")) closeModal(); });
+
+    const revealBtn = document.getElementById("reveal-email-btn");
+    const emailOutput = document.getElementById("email-output");
+
+    revealBtn.addEventListener("click", () => {
+      const fullAddress = "info" + "@" + "auracool.uk";
+      emailOutput.textContent = fullAddress;
+      emailOutput.href = "mailto:" + fullAddress;
+      emailOutput.classList.add("visible");
+      revealBtn.style.display = "none";
+    });
+
+    const cardsRow = document.getElementById("cards-row");
+    const shuffleBtn = document.getElementById("shuffle-btn");
+
+    function pickThreeRandomIndices() {
+      const indices = Array.from({ length: deck.length }, (_, i) => i);
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+      return indices.slice(0, 3);
+    }
+
+    function dealCards() {
+      currentThreeIndices = pickThreeRandomIndices();
+      cardsRow.innerHTML = "";
+
+      currentThreeIndices.forEach((deckIdx) => {
+        const card = document.createElement("div");
+        card.className = "oracle-card";
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+
+        card.innerHTML = `
+          <div class="oracle-card-inner">
+            <div class="oracle-face oracle-back">
+              <img src="card-back.jpg" alt="Card back" />
+            </div>
+            <div class="oracle-face oracle-front">
+              <p class="oracle-quote">${deck[deckIdx][currentLang]}</p>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener("click", () => card.classList.toggle("flipped"));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.classList.toggle("flipped"); }
+        });
+
+        cardsRow.appendChild(card);
+      });
+    }
+
+    shuffleBtn.addEventListener("click", dealCards);
+    dealCards();
+  </script>
+</body>
+</html>
