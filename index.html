@@ -694,14 +694,14 @@
     const modalCaption = document.getElementById("modal-caption");
     const modalClose = document.getElementById("modal-close");
 
-    function openModal(type) {
+     function openModal(type) {
       const t = translations[currentLang];
-      if (type === "diploma1") {
-        modalImg.src = "diploma1.jpg";
+      if (type === "diploma-1") {
+        modalImg.src = "diploma-1.jpg";
         modalImg.alt = t.diploma1Caption;
         modalCaption.textContent = t.diploma1Caption;
-      } else if (type === "diploma2") {
-        modalImg.src = "diploma2.jpg";
+      } else if (type === "diploma-2") {
+        modalImg.src = "diploma-2.jpg";
         modalImg.alt = t.diploma2Caption;
         modalCaption.textContent = t.diploma2Caption;
       } else if (type === "painting") {
