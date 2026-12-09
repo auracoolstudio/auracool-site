@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -83,7 +82,6 @@
       justify-content: center;
     }
 
-    /* Blurred door image dissolved into warm brown background */
     #landing-screen::before {
       content: "";
       position: fixed;
@@ -466,7 +464,7 @@
     <div class="content-grid">
       <article class="info-card">
         <h2 id="b1-title">About this space</h2>
-        <p id="b1-p1">Many years ago, I studied English as a foreign language with a remarkable teacher. She recognised only one textbook, which was in fact a self-study guide. It was back then that I heard a phrase from her that became my guiding principle: 'I will be your guide. Yet you will walk your own path yourself.'"</p>
+        <p id="b1-p1">Many years ago, I studied English as a foreign language with a remarkable teacher. She recognised only one textbook, which was in fact a self-study guide. It was back then that I heard a phrase from her that became my guiding principle: 'I will be your guide. Yet you will walk your own path yourself.'</p>
         <p id="b1-p2">And walk it I did. That experience turned out to be far more than just learning a language — it became my philosophy. And it is this exact philosophy that I have brought here, into my Underside Office. I do not consider myself a miracle worker or an all-powerful guru who will solve all your problems. I am here as an intuitive guide. My role is to help you find your footing, offer structure and thoughtful support, while all the inner work remains yours to do.</p>
         <p id="b1-p3">There are no ready-made answers here, nor any reliance on someone else's opinion. A shift in perspective, behavioural or symbolic analysis through Tarot archetypes or intuition, as well as a simple, attentive conversation — these are merely tools to untangle what feels like a dead end. I will walk beside you at the start of the journey, and from there you will take your own road.</p>
         <p class="disclaimer-note" id="b1-note">Note: This project is exploratory and reflective in nature. It is not a substitute for medical, psychiatric, legal, or financial advice.</p>
@@ -503,7 +501,8 @@
       <p class="modal-caption" id="modal-caption"></p>
     </div>
   </div>
-<script>
+
+  <script>
     const translations = {
       en: {
         landingTitle: "YOU ARE DEFINITELY NOT SUPPOSED TO BE HERE.",
@@ -516,13 +515,15 @@
         b1Note: "Note: This project is exploratory and reflective in nature. It is not a substitute for medical, psychiatric, legal, or financial advice.",
         b2Title: "Behind the desk",
         b2P1: "My name is Tatiana. You didn’t end up in this office by accident: someone likely pointed you here — which means I won't need to spend long explaining what I do. Alongside being a Certified Practitioner in Biofield & Energy Therapy (non-contact healing techniques and Complementary and Alternative Medicine / CAM), I combine my esoteric practice with a scientific approach to behavioral analysis.",
-        b2P1: "Our work does not have to end when our conversation does. Should you wish, I can record a personal video breakdown — sharing reflections on your situation, practical recommendations, or a small piece of homework that is easy to revisit at your own pace. The video is uploaded to my YouTube channel (<span class="handle-tag">@AuracoolStudio</span>) as unlisted — only you will be able to watch it via your private link.",
+        b2P2: "Our work does not have to end when our conversation does. Should you wish, I can record a personal video breakdown — sharing reflections on your situation, practical recommendations, or a small piece of homework that is easy to revisit at your own pace. The video is uploaded to my YouTube channel (<span class=\"handle-tag\">@AuracoolStudio</span>) as unlisted — only you will be able to watch it via your private link.",
         b3Title: "Secret correspondence",
         b3P1: "If something here resonates and you would like to write a note, reveal the address below.",
         revealBtn: "Reveal contact address",
         cardsTitle: "A card for the road",
         cardsSub: "Since you read all the way down — turn over a card for a quiet thought.",
         shuffleBtn: "↻ Shuffle deck",
+        diploma1Caption: "Behavioral Observer Certificate",
+        diploma2Caption: "Bioenergy Correction Diploma",
         paintingCaption: "Artwork by <a href=\"https://www.facebook.com/profile.php?id=100085049490858\" target=\"_blank\" rel=\"noopener noreferrer\">Dayna Khort</a>"
       },
       ru: {
@@ -530,18 +531,21 @@
         landingDesc: "Вы стоите на пороге <strong>ПОДПОЛЬНОГО КАБИНЕТА</strong>. Если вы искали классический приём у психолога или, наоборот, громкие обещания и мантры успеха — развернитесь, пока не поздно. Здесь не заряжают воду через экраны и не обещают мгновенных чудес. Но если вам всё равно интересно — нажмите на дверь.",
         backBtn: "← Вернуться к двери",
         b1Title: "О пространстве",
-        b1P1: "Это тихое пространство для интуитивного размышления, работы с символами и честного разговора. Иногда непривычный ракурс — через архетипы Таро, поведенческий анализ или внимательный диалог — помогает распутать то, что казалось тупиком.",
-        b1P2: "Здесь нет готовых сценариев, зависимости от чужого мнения и претензий на предсказание судьбы. Вы остаётесь единственным автором своих решений; карты и беседа — лишь зеркала.",
-        b1P3: "По вашему желанию я могу записать персональный видеоразбор — с мыслями по вашей ситуации, рекомендациями или небольшим домашним заданием, к которому удобно возвращаться в своём темпе. Видео выкладывается на мой YouTube-канал (<span class=\"handle-tag\">@AuracoolStudio</span>) в закрытом доступе — посмотреть его можно будет только по вашей личной ссылке.",
+        b1P1: "Много лет назад я изучала английский как иностранный с потрясающим педагогом. Она признавала только один учебник, который на самом деле был самоучителем. Тогда же я услышала от неё фразу, которая стала моим главным правилом: «Я буду твоим проводником. Но свой путь ты пройдёшь самостоятельно».",
+        b1P2: "Я прошла. Этот опыт оказался больше, чем просто изучением языка — он стал моей философией. И именно её я принесла сюда, в свой Подпольный кабинет. Я не считаю себя чудотворцем или всемогущим гуру, который решит все ваши проблемы. Я здесь как интуитивный проводник. Моя задача — помочь вам нащупать опору, дать структуру и бережную поддержку, но всю внутреннюю работу вы проделаете сами.",
+        b1P3: "Здесь нет готовых ответов или зависимости от чужой думки — чужого мнения. Смена ракурса, поведенческий или символический анализ с помощью архетипов Таро или интуиции, как и простой внимательный диалог — это всего лишь инструменты, чтобы распутать то, что кажется тупиком. Я побуду рядом в начале пути, а дальше вы пойдёте своей дорогой.",
         b1Note: "Примечание: проект носит исследовательский и рефлексивный характер и не заменяет медицинскую, психотерапевтическую, юридическую или финансовую помощь.",
         b2Title: "Кто за столом",
         b2P1: "Меня зовут Татьяна. Вы оказались в этом кабинете не случайно: скорее всего, вам кто-то подсказал дорогу — а значит, долго объяснять, чем я занимаюсь, не придётся. Я биоэнергоцелитель (помогающий практик — бесконтактные методы работы с биополем и комплементарная медицина) и соединяю эзотерическую практику с научным подходом к поведенческому анализу.",
+        b2P2: "Наша работа не обязательно заканчивается на самом разговоре. По вашему желанию я могу записать персональный видеоразбор — с мыслями по вашей ситуации, рекомендациями или небольшим домашним заданием, к которому удобно возвращаться в своём темпе. Видео выкладывается на мой YouTube-канал (<span class=\"handle-tag\">@AuracoolStudio</span>) в закрытом доступе — посмотреть его можно будет только по вашей личной ссылке.",
         b3Title: "Тайная переписка",
         b3P1: "Если вам откликнулось это пространство и захочется написать — откройте адрес ниже.",
         revealBtn: "Показать адрес для связи",
         cardsTitle: "Карта на дорожку",
         cardsSub: "Раз уж вы дочитали до самого низа — переверните карту.",
         shuffleBtn: "↻ Перетасовать колоду",
+        diploma1Caption: "Сертификат поведенческого анализа",
+        diploma2Caption: "Диплом биоэнергокорректора",
         paintingCaption: "Автор работы — <a href=\"https://www.facebook.com/profile.php?id=100085049490858\" target=\"_blank\" rel=\"noopener noreferrer\">Дайна Хорт</a>"
       },
       ua: {
@@ -549,18 +553,21 @@
         landingDesc: "Ви стоїте на порозі <strong>ПІДПІЛЬНОГО КАБІНЕТУ</strong>. Якщо ви шукали класичний прийом у психолога або, навпаки, гучні обіцянки й мантри успіху — розверніться, поки не пізно. Тут не заряджають воду через екрани й не обіцяють миттєвих див. Але якщо вам усе одно цікаво — натисніть на двері.",
         backBtn: "← Повернутися до дверей",
         b1Title: "Про простір",
-        b1P1: "Це тихий простір для інтуїтивного осмислення, роботи із символами та чесної розмови. Іноді незвичний ракурс — через архетипи Таро, поведінковий аналіз чи уважний діалог — допомагає розплутати те, що здавалося глухим кутом.",
-        b1P2: "Тут немає готових сценаріїв, залежності від чужої думки та претензій на передбачення долі. Ви залишаєтеся єдиним автором своїх рішень; карти й бесіда — лише дзеркала.",
-        b1P3: "За вашим бажанням я можу записати персональний відеорозбір — із думками щодо вашої ситуації, рекомендаціями чи невеликим домашнім завданням, до якого зручно повертатися у власному темпі. Відео завантажується на мій YouTube-канал (<span class=\"handle-tag\">@AuracoolStudio</span>) із закритим доступом — переглянути його можна буде лише за вашим особистим посиланням.",
+        b1P1: "Багато років тому я вивчала англійську як іноземну з неймовірною педагогинею. Вона визнавала лише один підручник, який насправді був самовчителем. Тоді ж я почула від неї фразу, що стала моїм головним правилом: «Я буду твоїм провідником. Але свій шлях ти пройдеш самостійно».",
+        b1P2: "Я пройшла. Цей досвід виявився чимось більшим, ніж просто вивченням мови — він став моєю філософією. І саме її я принесла сюди, у свій Підпільний кабінет. Я не вважаю себе чудотворцем чи всемогутнім гуру, який вирішить усі ваші проблеми. Я тут як інтуїтивний провідник. Моє завдання — допомогти вам намацати опору, дати структуру та дбайливу підтримку, але всю внутрішню роботу ви виконаєте самі.",
+        b1P3: "Тут немає готових відповідей чи залежності від чужої думки. Зміна ракурсу, поведінковий або символічний аналіз за допомогою архетипів Таро чи інтуїції, як і проста уважна розмова — це лише інструменти, щоб розплутати те, що здається глухим кутом. Я побуду поруч на початку шляху, а далі ви підете своєю дорогою.",
         b1Note: "Примітка: проєкт має дослідницький і рефлексивний характер і не замінює медичну, психотерапевтичну, юридичну чи фінансову допомогу.",
         b2Title: "Хто за столом",
         b2P1: "Мене звати Тетяна. Ви опинилися у цьому кабінеті не випадково: швидше за все, вам хтось підказав дорогу — а отже, довго пояснювати, чим я займаюся, не доведеться. Я біоенергоцілителька (допомагаючий практик — безконтактні методи роботи з біополем і комплементарна медицина) і поєдную езотеричну практику з науковим підходом до поведінкового аналізу.",
+        b2P2: "Наша робота не обов’язково закінчується самою розмовою. За вашим бажанням я можу записати персональний відеорозбір — із думками щодо вашої ситуації, рекомендаціями або невеликим домашнім завданням, до якого зручно повертатися у власному темпі. Відео викладається на мій YouTube-канал (<span class=\"handle-tag\">@AuracoolStudio</span>) у закритому доступі — переглянути його можна буде лише за вашим особистим посиланням.",
         b3Title: "Таємне листування",
         b3P1: "Якщо вам відгукнувся цей простір і захочеться написати — відкрийте адресу нижче.",
         revealBtn: "Показати адресу для зв’язку",
         cardsTitle: "Карта на доріжку",
         cardsSub: "Якщо вже ви дочитали до самого низу — перегорніть карту.",
         shuffleBtn: "↻ Перетасувати колоду",
+        diploma1Caption: "Сертифікат поведінкового аналізу",
+        diploma2Caption: "Диплом біоенергокоректора",
         paintingCaption: "Авторка роботи — <a href=\"https://www.facebook.com/profile.php?id=100085049490858\" target=\"_blank\" rel=\"noopener noreferrer\">Дайна Хорт</a>"
       }
     };
@@ -607,46 +614,38 @@
 
       setTimeout(() => {
         landingScreen.classList.remove("active", "fading-out");
-        officeScreen.style.opacity = "0";
         officeScreen.classList.add("active");
         window.scrollTo({ top: 0, behavior: "instant" });
-
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            officeScreen.style.transition = "opacity 0.85s ease";
-            officeScreen.style.opacity = "1";
-          });
-        });
-
-        setTimeout(() => {
-          isEntering = false;
-        }, 850);
-      }, 820);
+        isEntering = false;
+      }, 650);
     }
 
-    function showLanding() {
-      officeScreen.style.opacity = "0";
-      setTimeout(() => {
-        officeScreen.classList.remove("active");
-        officeScreen.style.opacity = "";
-        landingScreen.classList.add("active");
-        window.scrollTo({ top: 0, behavior: "instant" });
-      }, 450);
+    function showDoor() {
+      officeScreen.classList.remove("active");
+      landingScreen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     enterDoor.addEventListener("click", showOffice);
     enterDoor.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showOffice(); }
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        showOffice();
+      }
     });
-    backToDoor.addEventListener("click", showLanding);
 
-    const langButtons = document.querySelectorAll(".lang-btn");
+    backToDoor.addEventListener("click", showDoor);
 
-    function applyLanguage(lang) {
+    function setLanguage(lang) {
+      if (!translations[lang]) return;
       currentLang = lang;
       document.documentElement.lang = lang;
-      const t = translations[lang];
 
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      const t = translations[lang];
       document.getElementById("landing-title").textContent = t.landingTitle;
       document.getElementById("landing-desc").innerHTML = t.landingDesc;
       document.getElementById("back-to-door").textContent = t.backBtn;
@@ -654,11 +653,12 @@
       document.getElementById("b1-title").textContent = t.b1Title;
       document.getElementById("b1-p1").textContent = t.b1P1;
       document.getElementById("b1-p2").textContent = t.b1P2;
-      document.getElementById("b1-p3").innerHTML = t.b1P3;
+      document.getElementById("b1-p3").textContent = t.b1P3;
       document.getElementById("b1-note").textContent = t.b1Note;
 
       document.getElementById("b2-title").textContent = t.b2Title;
       document.getElementById("b2-p1").textContent = t.b2P1;
+      document.getElementById("b2-p2").innerHTML = t.b2P2;
 
       document.getElementById("b3-title").textContent = t.b3Title;
       document.getElementById("b3-p1").textContent = t.b3P1;
@@ -668,95 +668,91 @@
       document.getElementById("cards-sub").textContent = t.cardsSub;
       document.getElementById("shuffle-btn").textContent = t.shuffleBtn;
 
-      document.querySelectorAll(".oracle-quote").forEach((el, idx) => {
-        const deckIdx = currentThreeIndices[idx];
-        if (deckIdx !== undefined) el.textContent = deck[deckIdx][currentLang];
-      });
-
-      if (modalOverlay.classList.contains("open") && currentModalType === "painting") {
-        modalCaption.innerHTML = t.paintingCaption;
-      }
+      updateCardTexts();
     }
 
-    langButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        langButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        applyLanguage(btn.dataset.lang);
-      });
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
     });
 
+    // Secret email reveal
+    const revealBtn = document.getElementById("reveal-email-btn");
+    const emailOutput = document.getElementById("email-output");
+    revealBtn.addEventListener("click", () => {
+      const user = "info";
+      const domain = "auracool.uk";
+      const addr = `${user}@${domain}`;
+      emailOutput.textContent = addr;
+      emailOutput.href = `mailto:${addr}`;
+      emailOutput.classList.add("visible");
+      revealBtn.style.display = "none";
+    });
+
+    // Wall hotspots & Modal lightbox
     const modalOverlay = document.getElementById("modal-overlay");
     const modalImg = document.getElementById("modal-img");
     const modalCaption = document.getElementById("modal-caption");
     const modalClose = document.getElementById("modal-close");
-    let currentModalType = "";
 
     function openModal(type) {
-      currentModalType = type;
-      modalCaption.innerHTML = "";
-      modalCaption.style.display = "none";
-
+      const t = translations[currentLang];
       if (type === "diploma1") {
-        modalImg.src = "diploma-1.jpg";
-        modalImg.alt = "Behavioral Observer NCI-1 Certificate";
+        modalImg.src = "diploma1.jpg";
+        modalImg.alt = t.diploma1Caption;
+        modalCaption.textContent = t.diploma1Caption;
       } else if (type === "diploma2") {
-        modalImg.src = "diploma-2.jpg";
-        modalImg.alt = "Bioenergy Correction Diploma";
+        modalImg.src = "diploma2.jpg";
+        modalImg.alt = t.diploma2Caption;
+        modalCaption.textContent = t.diploma2Caption;
       } else if (type === "painting") {
         modalImg.src = "painting.jpg";
-        modalImg.alt = "Artwork by Dayna Khort";
-        modalCaption.innerHTML = translations[currentLang].paintingCaption;
-        modalCaption.style.display = "block";
+        modalImg.alt = "Painting by Dayna Khort";
+        modalCaption.innerHTML = t.paintingCaption;
       }
-
       modalOverlay.classList.add("open");
     }
 
     function closeModal() {
       modalOverlay.classList.remove("open");
       modalImg.src = "";
-      currentModalType = "";
     }
 
-    document.querySelectorAll("[data-modal]").forEach((trigger) => {
-      trigger.addEventListener("click", () => openModal(trigger.dataset.modal));
-      trigger.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(trigger.dataset.modal); }
+    document.querySelectorAll(".hotspot").forEach((spot) => {
+      spot.addEventListener("click", () => openModal(spot.dataset.modal));
+      spot.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openModal(spot.dataset.modal);
+        }
       });
     });
 
     modalClose.addEventListener("click", closeModal);
-    modalOverlay.addEventListener("click", (e) => { if (e.target === modalOverlay) closeModal(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modalOverlay.classList.contains("open")) closeModal(); });
-
-    const revealBtn = document.getElementById("reveal-email-btn");
-    const emailOutput = document.getElementById("email-output");
-
-    revealBtn.addEventListener("click", () => {
-      const fullAddress = "info" + "@" + "auracool.uk";
-      emailOutput.textContent = fullAddress;
-      emailOutput.href = "mailto:" + fullAddress;
-      emailOutput.classList.add("visible");
-      revealBtn.style.display = "none";
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modalOverlay.classList.contains("open")) {
+        closeModal();
+      }
     });
 
+    // Tarot / Wisdom cards
     const cardsRow = document.getElementById("cards-row");
     const shuffleBtn = document.getElementById("shuffle-btn");
 
-    function pickThreeRandomIndices() {
+    function drawThreeCards() {
       const indices = Array.from({ length: deck.length }, (_, i) => i);
       for (let i = indices.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [indices[i], indices[j]] = [indices[j], indices[i]];
       }
-      return indices.slice(0, 3);
+      currentThreeIndices = indices.slice(0, 3);
+      renderCards();
     }
 
-    function dealCards() {
-      currentThreeIndices = pickThreeRandomIndices();
+    function renderCards() {
       cardsRow.innerHTML = "";
-
       currentThreeIndices.forEach((deckIdx) => {
         const card = document.createElement("div");
         card.className = "oracle-card";
@@ -766,7 +762,7 @@
         card.innerHTML = `
           <div class="oracle-card-inner">
             <div class="oracle-face oracle-back">
-              <img src="card-back.jpg" alt="Card back" />
+              <img src="card-back.jpg" alt="Oracle card back" onerror="this.style.display='none'" />
             </div>
             <div class="oracle-face oracle-front">
               <p class="oracle-quote">${deck[deckIdx][currentLang]}</p>
@@ -776,15 +772,28 @@
 
         card.addEventListener("click", () => card.classList.toggle("flipped"));
         card.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.classList.toggle("flipped"); }
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            card.classList.toggle("flipped");
+          }
         });
 
         cardsRow.appendChild(card);
       });
     }
 
-    shuffleBtn.addEventListener("click", dealCards);
-    dealCards();
+    function updateCardTexts() {
+      const quotes = cardsRow.querySelectorAll(".oracle-quote");
+      quotes.forEach((el, idx) => {
+        const deckIdx = currentThreeIndices[idx];
+        if (deckIdx !== undefined && deck[deckIdx]) {
+          el.textContent = deck[deckIdx][currentLang];
+        }
+      });
+    }
+
+    shuffleBtn.addEventListener("click", drawThreeCards);
+    drawThreeCards();
   </script>
 </body>
 </html>
