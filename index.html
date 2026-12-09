@@ -679,7 +679,7 @@
     const revealBtn = document.getElementById("reveal-email-btn");
     const emailOutput = document.getElementById("email-output");
     revealBtn.addEventListener("click", () => {
-      const user = "info";
+      const user = "hello";
       const domain = "auracool.uk";
       const addr = `${user}@${domain}`;
       emailOutput.textContent = addr;
@@ -694,13 +694,13 @@
     const modalCaption = document.getElementById("modal-caption");
     const modalClose = document.getElementById("modal-close");
 
-     function openModal(type) {
+    function openModal(type) {
       const t = translations[currentLang];
-      if (type === "diploma-1") {
+      if (type === "diploma1") {
         modalImg.src = "diploma-1.jpg";
         modalImg.alt = t.diploma1Caption;
         modalCaption.textContent = t.diploma1Caption;
-      } else if (type === "diploma-2") {
+      } else if (type === "diploma2") {
         modalImg.src = "diploma-2.jpg";
         modalImg.alt = t.diploma2Caption;
         modalCaption.textContent = t.diploma2Caption;
