@@ -376,13 +376,21 @@
       background: rgba(14, 10, 8, 0.9);
       backdrop-filter: blur(6px);
       z-index: 2000;
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
 
-    .modal-overlay.open { display: flex; }
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
 
     .modal-box {
       position: relative;
@@ -394,6 +402,14 @@
       padding: 18px;
       text-align: center;
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+      transform: scale(0.97);
+      opacity: 0;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .modal-overlay.open .modal-box {
+      transform: scale(1);
+      opacity: 1;
     }
 
     .modal-close {
@@ -411,11 +427,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .modal-close:hover { background: var(--accent-amber); color: #16110e; }
     .modal-box img { max-width: 100%; max-height: 76vh; border-radius: 6px; display: block; margin: 0 auto; }
     .modal-caption { margin-top: 14px; font-size: 0.98rem; color: var(--text-muted); }
+    .modal-caption:empty { display: none; }
     .modal-caption a { color: var(--accent-amber); text-decoration: none; border-bottom: 1px solid rgba(207, 160, 88, 0.45); }
     .modal-caption a:hover { border-bottom-color: var(--accent-amber); }
 
@@ -456,8 +474,8 @@
 
     <div class="cabinet-stage">
       <img class="cabinet-bg" src="cabinet.jpg" alt="The Underside Office interior" />
-      <div class="hotspot hotspot-diploma-1" data-modal="diploma1" role="button" tabindex="0" aria-label="Behavioral Observer Certificate"></div>
-      <div class="hotspot hotspot-diploma-2" data-modal="diploma2" role="button" tabindex="0" aria-label="Bioenergy Correction Diploma"></div>
+      <div class="hotspot hotspot-diploma-1" data-modal="diploma1" role="button" tabindex="0" aria-label="Certificate 1"></div>
+      <div class="hotspot hotspot-diploma-2" data-modal="diploma2" role="button" tabindex="0" aria-label="Certificate 2"></div>
       <div class="hotspot hotspot-painting" data-modal="painting" role="button" tabindex="0" aria-label="Painting by Dayna Khort"></div>
     </div>
 
@@ -522,8 +540,6 @@
         cardsTitle: "A card for the road",
         cardsSub: "Since you read all the way down — turn over a card for a quiet thought.",
         shuffleBtn: "↻ Shuffle deck",
-        diploma1Caption: "Behavioral Observer Certificate",
-        diploma2Caption: "Bioenergy Correction Diploma",
         paintingCaption: "Artwork by <a href=\"https://www.facebook.com/profile.php?id=100085049490858\" target=\"_blank\" rel=\"noopener noreferrer\">Dayna Khort</a>"
       },
       ru: {
@@ -544,8 +560,6 @@
         cardsTitle: "Карта на дорожку",
         cardsSub: "Раз уж вы дочитали до самого низа — переверните карту.",
         shuffleBtn: "↻ Перетасовать колоду",
-        diploma1Caption: "Сертификат поведенческого анализа",
-        diploma2Caption: "Диплом биоэнергокорректора",
         paintingCaption: "Автор работы — <a href=\"https://www.facebook.com/profile.php?id=100085049490858\" target=\"_blank\" rel=\"noopener noreferrer\">Дайна Хорт</a>"
       },
       ua: {
@@ -566,8 +580,6 @@
         cardsTitle: "Карта на доріжку",
         cardsSub: "Якщо вже ви дочитали до самого низу — перегорніть карту.",
         shuffleBtn: "↻ Перетасувати колоду",
-        diploma1Caption: "Сертифікат поведінкового аналізу",
-        diploma2Caption: "Диплом біоенергокоректора",
         paintingCaption: "Авторка роботи — <a href=\"https://www.facebook.com/profile.php?id=100085049490858\" target=\"_blank\" rel=\"noopener noreferrer\">Дайна Хорт</a>"
       }
     };
@@ -584,7 +596,7 @@
       { en: "Once you cross out everything you did without love, you might finally meet... yourself. (T. Muzhitskaya)", ru: "Однажды вычеркнув из жизни всё то, что делал не любя, ты, вероятно, сможешь встретить... себя. (стишок-пирожок Т. Мужицкой)", ua: "Одного разу викресливши з життя все те, що робив не люблячи, ти, ймовірно, зможеш зустріти... себе. (віршик-пиріжок Т. Мужицької)" },
       { en: "Goal-setting: get it + enjoy it.", ru: "Целеполагание: сделать + получить удовольствие.", ua: "Цілепокладання: зробити + отримати задоволення." },
       { en: "Emotion = reality minus expectation.", ru: "Эмоция = факт минус ожидание.", ua: "Емоція = факт мінус очікування." },
-      { en: "What you broadcast is what you receive.", ru: "Что излучаете, то и получаете.", ua: "Що випромінюєте, те й отримуєте." },
+      { en: "What you broadcast is what you receive.", ru: "Что излучаете, то и отримуєте.", ua: "Що випромінюєте, те й отримуєте." },
       { en: "Enjoy. It’s a game.", ru: "Наслаждайся. Это игра.", ua: "Насолоджуйся. Це гра." },
       { en: "Take a piece of paper. Write “hyper-responsibility” on it. Crumple it up. And toss it out the window!", ru: "Возьми лист бумаги. Напиши на нём «гиперответственность». Скомкай. И выброси в окошко!", ua: "Візьми аркуш паперу. Напиши на ньому «гіпервідповідальність». Зімни. І викинь у віконце!" },
       { en: "You don’t need to endlessly fix yourself. You need to study yourself.", ru: "Не нужно бесконечно себя исправлять. Нужно себя изучать.", ua: "Не потрібно нескінченно себе виправляти. Потрібно себе вивчати." },
@@ -595,7 +607,8 @@
       { en: "When the body feels safe, the mind feels safe. Trick your body into sending safety signals.", ru: "Когда тело чувствует безопасность, ум тоже успокаивается. Обмани тело — пусть подаст сигнал безопасности.", ua: "Коли тіло відчуває безпеку, розум теж заспокоюється. Обмани тіло — нехай подасть сигнал безпеки." },
       { en: "Nervousness and excitement share the same physiology — you can train yourself to switch one into the other.", ru: "Волнение и азарт устроены в теле одинаково — их можно научиться переключать.", ua: "Хвилювання і азарт влаштовані в тілі однаково — їх можна навчитися перемикати." },
       { en: "Open up about your mess — nobody is attracted to perfect people.", ru: "Не прячь свои промахи — идеальные люди никому не интересны.", ua: "Не ховай свої промахи — ідеальні люди нікого не цікаві." },
-      { en: "A comfort zone is simply a perimeter built around things you haven’t finished processing yet.", ru: "Зона комфорта — это всего лишь зона, огороженная забором от непрожитого.", ua: "Зона комфорту — це всього лише зона, огороджена парканом від непрожитого." }
+      { en: "A comfort zone is simply a perimeter built around things you haven’t finished processing yet.", ru: "Зона комфорта — это всего лишь зона, огороженная забором от непрожитого.", ua: "Зона комфорту — це всього лише зона, огороджена парканом від непрожитого." },
+      { en: "If your happiness depends on anybody else, you are screwed. (Abraham Hicks)", ru: "Если твоё счастье зависит от кого-то ещё — ты влип. (Эбрахам Хикс)", ua: "Якщо твоє щастя залежить від когось іншого — ти влип. (Ебрахам Гікс)" }
     ];
 
     let currentLang = "en";
@@ -679,7 +692,7 @@
     const revealBtn = document.getElementById("reveal-email-btn");
     const emailOutput = document.getElementById("email-output");
     revealBtn.addEventListener("click", () => {
-      const user = "hello";
+      const user = "info";
       const domain = "auracool.uk";
       const addr = `${user}@${domain}`;
       emailOutput.textContent = addr;
@@ -698,12 +711,12 @@
       const t = translations[currentLang];
       if (type === "diploma1") {
         modalImg.src = "diploma-1.jpg";
-        modalImg.alt = t.diploma1Caption;
-        modalCaption.textContent = t.diploma1Caption;
+        modalImg.alt = "";
+        modalCaption.textContent = "";
       } else if (type === "diploma2") {
         modalImg.src = "diploma-2.jpg";
-        modalImg.alt = t.diploma2Caption;
-        modalCaption.textContent = t.diploma2Caption;
+        modalImg.alt = "";
+        modalCaption.textContent = "";
       } else if (type === "painting") {
         modalImg.src = "painting.jpg";
         modalImg.alt = "Painting by Dayna Khort";
@@ -714,7 +727,11 @@
 
     function closeModal() {
       modalOverlay.classList.remove("open");
-      modalImg.src = "";
+      setTimeout(() => {
+        if (!modalOverlay.classList.contains("open")) {
+          modalImg.src = "";
+        }
+      }, 600);
     }
 
     document.querySelectorAll(".hotspot").forEach((spot) => {
